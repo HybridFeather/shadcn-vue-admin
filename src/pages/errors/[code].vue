@@ -23,4 +23,5 @@ const errorPage = computed(() => resolveErrorPage(route.params.code))
 <route lang="yaml">
 meta:
   layout: blank
+  public: true
 </route>

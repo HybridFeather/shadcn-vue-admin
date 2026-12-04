@@ -116,8 +116,3 @@ function handleToggleConnect(name: string) {
     </Empty>
   </BasicPage>
 </template>
-
-<route lang="yaml">
-meta:
-  auth: true
-</route>

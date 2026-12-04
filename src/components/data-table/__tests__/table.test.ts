@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { computed, effectScope, nextTick, shallowRef } from 'vue'
 
 import { DEFAULT_PAGE_SIZE } from '@/constants/app'
-import { DEFAULT_LOCALE, i18n, setAppLocale } from '@/plugins/i18n'
+import { i18n, setAppLocale } from '@/plugins/i18n'
 
 import type { DataTableColumnDef } from '../table'
 
@@ -31,7 +31,8 @@ const columns: DataTableColumnDef<Person>[] = [
 
 describe('useDataTable', () => {
   it('renders a finite page count for client-side pagination', async () => {
-    setAppLocale(DEFAULT_LOCALE)
+    // 断言的是分页文案，与默认语言无关，显式钉成 en 避免受 DEFAULT_LOCALE 影响
+    setAppLocale('en')
     const wrapper = mount(DataTable<Person>, {
       props: { columns, data },
       global: {

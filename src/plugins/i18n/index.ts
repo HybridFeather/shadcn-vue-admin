@@ -39,7 +39,7 @@ export const SUPPORTED_LOCALES = new Set<Language>(
   LOCALE_OPTIONS.map(option => option.value),
 )
 
-export const DEFAULT_LOCALE: Language = 'en'
+export const DEFAULT_LOCALE: Language = 'zh'
 
 export const appLocale = useStorage<Language>('app-locale', DEFAULT_LOCALE)
 

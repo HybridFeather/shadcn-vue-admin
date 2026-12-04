@@ -139,6 +139,18 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /**
+   * Tailwind v4 的 preflight 不再给按钮设 cursor: pointer，shadcn 的 Button
+   * 组件也没有 cursor-pointer 类，导致所有按钮悬停时是箭头而不是手型。
+   * vue-router 的 <RouterLink> 渲染成 <a> 自带手型，无需处理。
+   * 禁用态保留默认箭头，作为「不可点」的视觉提示。
+   */
+  button:not(:disabled),
+  [role='button']:not(:disabled),
+  input:where([type='button'], [type='reset'], [type='submit']):not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /* shimmer */

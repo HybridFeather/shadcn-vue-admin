@@ -30,7 +30,6 @@ export const navData: NavGroup[] = [
         icon: SquareUserRoundIcon,
         items: [
           { title: 'nav.signIn', url: '/auth/sign-in' },
-          { title: 'nav.signIn2', url: '/auth/sign-in-2' },
           { title: 'nav.signUp', url: '/auth/sign-up' },
           { title: 'nav.forgotPassword', url: '/auth/forgot-password' },
           { title: 'nav.otp', url: '/auth/otp' },

@@ -61,7 +61,6 @@ declare module 'vue-router/auto-routes' {
       | '/auth/forgot-password'
       | '/auth/otp'
       | '/auth/sign-in'
-      | '/auth/sign-in-2'
       | '/auth/sign-up'
     >,
     '/auth/': RouteRecordInfo<
@@ -88,13 +87,6 @@ declare module 'vue-router/auto-routes' {
     '/auth/sign-in': RouteRecordInfo<
       '/auth/sign-in',
       '/auth/sign-in',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/auth/sign-in-2': RouteRecordInfo<
-      '/auth/sign-in-2',
-      '/auth/sign-in-2',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -256,7 +248,6 @@ declare module 'vue-router/auto-routes' {
         | '/auth/forgot-password'
         | '/auth/otp'
         | '/auth/sign-in'
-        | '/auth/sign-in-2'
         | '/auth/sign-up'
       views:
         | 'default'
@@ -290,14 +281,6 @@ declare module 'vue-router/auto-routes' {
     'src/pages/auth/sign-in.vue': {
       routes:
         | '/auth/sign-in'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/auth/sign-in-2.vue': {
-      routes:
-        | '/auth/sign-in-2'
       views:
         | never
       pathParamNames:

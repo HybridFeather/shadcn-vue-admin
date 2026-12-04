@@ -84,7 +84,6 @@
     "users": "用户管理",
     "auth": "身份认证",
     "signIn": "登录",
-    "signIn2": "登录（双栏）",
     "signUp": "注册",
     "forgotPassword": "忘记密码",
     "otp": "双重验证",

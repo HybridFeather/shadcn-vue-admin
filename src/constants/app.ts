@@ -10,5 +10,6 @@ export const DEFAULT_PAGE_SIZE = 10 as const
 export const PAGE_SIZES = [10, 20, 50, 100] as const
 
 // ── Routing ───────────────────────────────────────────────
-export const HOME_PATH = '/dashboard' as const
+/** 登录后的默认落地页 */
+export const HOME_PATH = '/general/dashboard' as const
 export const LOGIN_PATH = '/auth/sign-in' as const

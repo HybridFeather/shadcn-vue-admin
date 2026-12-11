@@ -73,12 +73,15 @@
     }
   },
   "nav": {
-    "groups": {
-      "general": "General",
-      "pages": "Pages",
-      "other": "Other"
-    },
     "dashboard": "Dashboard",
+    "common": "Common",
+    "personal": "Personal",
+    "overview": "Overview",
+    "apiKeys": "API Keys",
+    "usageLogs": "Usage Logs",
+    "wallet": "Wallet",
+    "subscription": "My Subscriptions",
+    "securityAccess": "Security & Access",
     "tasks": "Tasks",
     "apps": "Apps",
     "users": "Users",
@@ -105,18 +108,11 @@
     "billing": "Plans & Pricing"
   },
   "sidebar": {
-    "teams": "Teams",
-    "addTeam": "Add team",
     "upgradeToPro": "Upgrade to Pro",
     "billing": "Billing",
     "profile": "Profile",
     "account": "Account",
     "notifications": "Notifications",
-    "plans": {
-      "enterprise": "Enterprise",
-      "startup": "Startup",
-      "free": "Free"
-    },
     "addTeamDialog": {
       "title": "Add New Team",
       "description": "Add a new team by yourself.",

@@ -50,16 +50,15 @@ describe('envSchema validation', () => {
   })
 
   describe('invalid environment variables', () => {
-    it('should fail when VITE_SERVER_API_URL is missing', () => {
-      const invalidEnv = {
+    it('should treat a missing VITE_SERVER_API_URL as same-origin', () => {
+      const sameOriginEnv = {
         VITE_SERVER_API_PREFIX: '/api',
       }
 
-      const result = EnvSchema.safeParse(invalidEnv)
-      expect(result.success).toBe(false)
-      if (!result.success) {
-        expect(result.error.issues[0].path).toContain('VITE_SERVER_API_URL')
-      }
+      const result = EnvSchema.safeParse(sameOriginEnv)
+      expect(result.success).toBe(true)
+      if (result.success)
+        expect(result.data.VITE_SERVER_API_URL).toBe('')
     })
 
     it('should fail when VITE_SERVER_API_PREFIX is missing', () => {
@@ -144,14 +143,14 @@ describe('envSchema validation', () => {
       expect(result.success).toBe(false)
     })
 
-    it('should reject empty string as URL', () => {
-      const invalidEnv = {
+    it('should accept empty string as same-origin', () => {
+      const sameOriginEnv = {
         VITE_SERVER_API_URL: '',
         VITE_SERVER_API_PREFIX: '/api',
       }
 
-      const result = EnvSchema.safeParse(invalidEnv)
-      expect(result.success).toBe(false)
+      const result = EnvSchema.safeParse(sameOriginEnv)
+      expect(result.success).toBe(true)
     })
   })
 })

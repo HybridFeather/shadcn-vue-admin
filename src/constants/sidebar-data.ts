@@ -1,69 +1,44 @@
-import { BadgeHelpIcon, BellDotIcon, BirdIcon, BoxesIcon, BugIcon, ComponentIcon, CreditCardIcon, LayoutDashboardIcon, ListTodoIcon, PaletteIcon, PictureInPicture2Icon, SettingsIcon, SquareUserRoundIcon, UserIcon, UsersIcon, WrenchIcon } from '@lucide/vue'
+import { computed } from 'vue'
 
 import type { NavGroup, NavItem } from '@/components/app-sidebar/types'
+import type { AppMenuRecord, MenuNode } from '@/router/routes/types'
 
-type SidebarLink = Extract<NavItem, { url: string }>
+import { toMenuNodes } from '@/router/routes/types'
+import { useMenuStore } from '@/stores/menu'
 
-export const settingsNavItems: SidebarLink[] = [
-  { title: 'nav.profile', url: '/settings/', icon: UserIcon },
-  { title: 'nav.account', url: '/settings/account', icon: WrenchIcon },
-  { title: 'nav.appearance', url: '/settings/appearance', icon: PaletteIcon },
-  { title: 'nav.notifications', url: '/settings/notifications', icon: BellDotIcon },
-  { title: 'nav.display', url: '/settings/display', icon: PictureInPicture2Icon },
-]
+/**
+ * 侧边栏数据
+ *
+ * 不再自己维护一份菜单，而是把菜单 store 里的 `AppMenuRecord[]` 转成侧边栏能渲染的结构。
+ * 标题、图标、层级、是否展开全部来自同一处，菜单变了这里自然跟着变。
+ */
+function toNavItem(node: MenuNode): NavItem {
+  if (node.children?.length) {
+    return {
+      title: node.title,
+      icon: node.icon,
+      defaultOpen: node.defaultOpen,
+      items: node.children.map(toNavItem),
+    } as NavItem
+  }
 
-export const navData: NavGroup[] = [
-  {
-    title: 'nav.groups.general',
-    items: [
-      { title: 'nav.dashboard', url: '/dashboard', icon: LayoutDashboardIcon },
-      { title: 'nav.tasks', url: '/tasks', icon: ListTodoIcon },
-      { title: 'nav.apps', url: '/apps', icon: BoxesIcon },
-      { title: 'nav.users', url: '/users', icon: UsersIcon },
-    ],
-  },
-  {
-    title: 'nav.groups.pages',
-    items: [
-      {
-        title: 'nav.auth',
-        icon: SquareUserRoundIcon,
-        items: [
-          { title: 'nav.signIn', url: '/auth/sign-in' },
-          { title: 'nav.signUp', url: '/auth/sign-up' },
-          { title: 'nav.forgotPassword', url: '/auth/forgot-password' },
-          { title: 'nav.otp', url: '/auth/otp' },
-        ],
-      },
-      {
-        title: 'nav.errors',
-        icon: BugIcon,
-        items: [
-          { title: 'nav.error401', url: '/errors/401' },
-          { title: 'nav.error403', url: '/errors/403' },
-          { title: 'nav.error404', url: '/errors/404' },
-          { title: 'nav.error500', url: '/errors/500' },
-          { title: 'nav.error503', url: '/errors/503' },
-        ],
-      },
-    ],
-  },
-  {
-    title: 'nav.groups.other',
-    items: [
-      { title: 'nav.settings', items: settingsNavItems, icon: SettingsIcon },
-      { title: 'nav.propComponents', url: '/prop-components', icon: ComponentIcon },
-      { title: 'nav.helpCenter', url: '/help-center', icon: BadgeHelpIcon },
-      { title: 'nav.github', url: 'https://www.github.com/Whbbit1999/shadcn-vue-admin', icon: BirdIcon },
-    ],
-  },
-]
+  return {
+    title: node.title,
+    url: node.url ?? '',
+    icon: node.icon,
+  } as NavItem
+}
 
-export const otherPages: NavGroup[] = [
-  {
-    title: 'nav.groups.other',
-    items: [
-      { title: 'nav.billing', icon: CreditCardIcon, url: '/billing' },
-    ],
-  },
-]
+/** 菜单记录 → 侧边栏分组结构 */
+export function toNavGroups(routes: AppMenuRecord[]): NavGroup[] {
+  return [{ items: toMenuNodes(routes).map(toNavItem) }]
+}
+
+/** 侧边栏分组，随菜单 store 变化 */
+export function useNavGroups() {
+  const menuStore = useMenuStore()
+  return computed(() => toNavGroups(menuStore.menuList))
+}
+
+/** 命令面板另外要能跳转的页面，不显示在侧边栏 */
+export const otherPages: NavGroup[] = []

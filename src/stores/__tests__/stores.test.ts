@@ -15,9 +15,22 @@ describe('stores', () => {
 
     expect(authStore.isLogin).toBe(false)
 
-    authStore.isLogin = true
+    authStore.setSession({
+      access_token: 'token',
+      token_type: 'Bearer',
+      access_expires_at: 0,
+      session: { sid: 'sid', current: true, login_method: 'password', ip: '', user_agent: '', created_at: 0, last_active_at: 0, expires_at: 0 },
+      user: { id: 1, username: 'demo', display_name: 'Demo', role_id: 1, status: 1, email: 'demo@example.com', quota: 0, used_quota: 0, request_count: 0, setting: '' },
+      requires_2fa: false,
+      flow_token: '',
+      flow_expires_at: 0,
+    })
 
     expect(authStore.isLogin).toBe(true)
+
+    authStore.clear()
+
+    expect(authStore.isLogin).toBe(false)
   })
 
   it('updates theme preferences', () => {

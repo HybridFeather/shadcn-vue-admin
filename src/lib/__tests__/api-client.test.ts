@@ -26,13 +26,30 @@ setupTanstackVueQuery(app)
 const queryClient = app.runWithContext(() => useQueryClient())
 const authStore = useAuthStore(pinia)
 
-function respond(status: number) {
-  return new Response(JSON.stringify({ message: 'Service unavailable' }), {
+function respond(status: number, body?: unknown) {
+  return new Response(JSON.stringify(body ?? { message: 'Service unavailable' }), {
     status,
     headers: { 'Content-Type': 'application/json' },
   })
 }
 
+/** 后端成功响应的外壳，apiFetch 会把它剥掉 */
+function ok(data: unknown) {
+  return respond(200, { code: 0, message: '', data })
+}
+
+function signIn() {
+  authStore.setSession({
+    access_token: 'token',
+    token_type: 'Bearer',
+    access_expires_at: 0,
+    session: { sid: 'sid', current: true, login_method: 'password', ip: '', user_agent: '', created_at: 0, last_active_at: 0, expires_at: 0 },
+    user: { id: 1, username: 'demo', display_name: 'Demo', role_id: 1, status: 1, email: 'demo@example.com', quota: 0, used_quota: 0, request_count: 0, setting: '' },
+    requires_2fa: false,
+    flow_token: '',
+    flow_expires_at: 0,
+  })
+}
 function fetchQuery() {
   return queryClient.fetchQuery({
     queryKey: ['tasks'],
@@ -45,7 +62,7 @@ function fetchQuery() {
 describe('aPI error handling', () => {
   beforeEach(() => {
     vi.resetAllMocks()
-    authStore.isLogin = true
+    signIn()
   })
 
   afterEach(() => {
@@ -60,10 +77,26 @@ describe('aPI error handling', () => {
     [503, 200],
     [503, 503, 200],
   ])('does not notify when retries recover (%j)', async (...statuses) => {
-    fetchMock.mockImplementation(() => respond(statuses.shift()!))
+    fetchMock.mockImplementation(() => {
+      const status = statuses.shift()!
+      return status === 200 ? ok({ id: 1 }) : respond(status)
+    })
 
     await expect(fetchQuery()).resolves.toBeDefined()
     expect(notify).not.toHaveBeenCalled()
+  })
+
+  it('unwraps the response envelope', async () => {
+    fetchMock.mockImplementation(() => ok([{ id: 1 }]))
+
+    await expect(apiFetch('/tasks')).resolves.toEqual([{ id: 1 }])
+  })
+
+  it('notifies and rejects when the business code is not success', async () => {
+    fetchMock.mockImplementation(() => respond(200, { code: 1, message: '密钥不存在', data: null }))
+
+    await expect(apiFetch('/tasks')).rejects.toMatchObject({ name: 'ApiBusinessError', message: '密钥不存在' })
+    expect(notify).toHaveBeenCalledExactlyOnceWith('密钥不存在')
   })
 
   it('notifies once after both fetch and query retries are exhausted', async () => {
@@ -96,14 +129,14 @@ describe('aPI error handling', () => {
     const results = await Promise.allSettled([fetchQuery(), apiFetch('/tasks/1')])
     expect(results.every(result => result.status === 'rejected')).toBe(true)
     expect(authStore.isLogin).toBe(false)
-    expect(notify).toHaveBeenCalledExactlyOnceWith('Your session has expired, please sign in again.')
+    expect(notify).toHaveBeenCalledExactlyOnceWith('登录已过期，请重新登录。')
     expect(push).toHaveBeenCalledExactlyOnceWith({ path: '/auth/sign-in' })
 
     await expect(apiFetch('/tasks/2')).rejects.toMatchObject({ status: 401 })
     expect(push).toHaveBeenCalledTimes(1)
     expect(notify).toHaveBeenCalledTimes(1)
 
-    authStore.isLogin = true
+    signIn()
     await expect(apiFetch('/tasks/3')).rejects.toMatchObject({ status: 401 })
     expect(authStore.isLogin).toBe(false)
     expect(push).toHaveBeenCalledTimes(2)

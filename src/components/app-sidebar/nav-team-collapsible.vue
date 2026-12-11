@@ -3,6 +3,7 @@ import { ChevronRightIcon, ExternalLinkIcon } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute } from 'vue-router'
 
+import MenuIcon from '@/components/menu-icon.vue'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, useSidebar } from '@/components/ui/sidebar'
@@ -42,8 +43,10 @@ function isActive(menu: NavItem): boolean {
 </script>
 
 <template>
-  <SidebarGroup v-for="group in navMain" :key="group.title">
-    <SidebarGroupLabel>{{ translateTitle(group.title) }}</SidebarGroupLabel>
+  <SidebarGroup v-for="(group, index) in navMain" :key="group.title ?? index">
+    <SidebarGroupLabel v-if="group.title">
+      {{ translateTitle(group.title) }}
+    </SidebarGroupLabel>
     <SidebarMenu>
       <template v-for="menu in group.items" :key="menu.title">
         <SidebarMenuItem v-if="!menu.items">
@@ -59,13 +62,13 @@ function isActive(menu: NavItem): boolean {
           <!-- sidebar expanded -->
           <Collapsible
             v-if="state !== 'collapsed' || isMobile"
-            as-child :default-open="isCollapsed(menu)"
+            as-child :default-open="menu.defaultOpen ?? isCollapsed(menu)"
             class="group/collapsible"
           >
             <SidebarMenuItem>
               <CollapsibleTrigger as-child>
                 <SidebarMenuButton :tooltip="translateTitle(menu.title)">
-                  <component :is="menu.icon" v-if="menu.icon" />
+                  <MenuIcon :name="menu.icon" />
                   <span>{{ translateTitle(menu.title) }}</span>
                   <ChevronRightIcon
                     class="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90"
@@ -78,12 +81,12 @@ function isActive(menu: NavItem): boolean {
                 <SidebarMenuSubItem v-for="subItem in menu.items" :key="subItem.title">
                   <SidebarMenuSubButton as-child :is-active="isActive(subItem as NavItem)">
                     <a v-if="isExternalUrl(subItem?.url)" :href="subItem?.url" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2">
-                      <component :is="subItem.icon" v-if="subItem.icon" />
+                      <MenuIcon :name="subItem.icon" />
                       <span>{{ translateTitle(subItem.title) }}</span>
                       <ExternalLinkIcon class="w-4 h-4 ml-auto" />
                     </a>
                     <RouterLink v-else :to="subItem?.url || '/'">
-                      <component :is="subItem.icon" v-if="subItem.icon" />
+                      <MenuIcon :name="subItem.icon" />
                       <span>{{ translateTitle(subItem.title) }}</span>
                     </RouterLink>
                   </SidebarMenuSubButton>
@@ -96,7 +99,7 @@ function isActive(menu: NavItem): boolean {
           <DropdownMenu v-else>
             <DropdownMenuTrigger as-child>
               <SidebarMenuButton :tooltip="translateTitle(menu.title)">
-                <component :is="menu.icon" v-if="menu.icon" />
+                <MenuIcon :name="menu.icon" />
                 <span>{{ translateTitle(menu.title) }}</span>
               </SidebarMenuButton>
             </DropdownMenuTrigger>

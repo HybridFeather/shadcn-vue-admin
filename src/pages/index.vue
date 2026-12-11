@@ -2,9 +2,10 @@
 import { useRouter } from 'vue-router'
 
 import Loading from '@/components/loading.vue'
+import { HOME_PATH } from '@/constants/app'
 
 const router = useRouter()
-router.push({ name: '/dashboard/' })
+router.push({ path: HOME_PATH })
 </script>
 
 <template>

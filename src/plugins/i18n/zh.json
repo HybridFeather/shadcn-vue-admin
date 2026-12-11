@@ -73,12 +73,15 @@
     }
   },
   "nav": {
-    "groups": {
-      "general": "通用",
-      "pages": "页面",
-      "other": "其他"
-    },
     "dashboard": "仪表盘",
+    "common": "常规",
+    "personal": "个人",
+    "overview": "概览",
+    "apiKeys": "API 密钥",
+    "usageLogs": "使用记录",
+    "wallet": "钱包",
+    "subscription": "我的订阅",
+    "securityAccess": "安全与访问",
     "tasks": "任务管理",
     "apps": "应用集成",
     "users": "用户管理",
@@ -105,18 +108,11 @@
     "billing": "方案与账单"
   },
   "sidebar": {
-    "teams": "团队",
-    "addTeam": "新建团队",
     "upgradeToPro": "升级到专业版",
     "billing": "账单管理",
     "profile": "个人资料",
     "account": "账户设置",
     "notifications": "通知设置",
-    "plans": {
-      "enterprise": "企业版",
-      "startup": "创业版",
-      "free": "免费版"
-    },
     "addTeamDialog": {
       "title": "新建团队",
       "description": "创建一个属于你的新团队。",

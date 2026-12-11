@@ -1,35 +1,29 @@
-import { AudioWaveformIcon, CommandIcon, GalleryVerticalEndIcon } from '@lucide/vue'
+import type { ComputedRef } from 'vue'
 
-import { navData } from '@/constants/sidebar-data'
+import { computed } from 'vue'
 
-import type { SidebarData, Team, User } from '../types'
+import { useNavGroups } from '@/constants/sidebar-data'
+import { useAuthStore } from '@/stores/auth'
 
-const user: User = {
-  name: 'shadcn',
-  email: 'm@example.com',
-  avatar: '/avatars/shadcn.jpg',
-}
+import type { NavGroup, User } from '../types'
 
-const teams: Team[] = [
-  {
-    name: 'Acme Inc',
-    logo: GalleryVerticalEndIcon,
-    plan: 'sidebar.plans.enterprise',
-  },
-  {
-    name: 'Acme Corp.',
-    logo: AudioWaveformIcon,
-    plan: 'sidebar.plans.startup',
-  },
-  {
-    name: 'Evil Corp.',
-    logo: CommandIcon,
-    plan: 'sidebar.plans.free',
-  },
-]
+/**
+ * 侧边栏数据
+ *
+ * 用户信息来自登录响应 / 会话状态；没登录时留空，避免露出占位数据。
+ * 菜单来自菜单 store，是响应式的。
+ */
+export function useSidebarData(): { user: ComputedRef<User>, navMain: ComputedRef<NavGroup[]> } {
+  const authStore = useAuthStore()
 
-export const sidebarData: SidebarData = {
-  user,
-  teams,
-  navMain: navData,
+  const user = computed<User>(() => ({
+    name: authStore.user?.display_name || authStore.user?.username || '',
+    email: authStore.user?.email || '',
+    avatar: '',
+  }))
+
+  return {
+    user,
+    navMain: useNavGroups(),
+  }
 }

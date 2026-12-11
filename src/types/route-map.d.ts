@@ -45,9 +45,30 @@ declare module 'vue-router/auto-routes' {
       { path: ParamValue<false> },
       | never
     >,
-    '/apps/': RouteRecordInfo<
-      '/apps/',
-      '/apps',
+    '/account/': RouteRecordInfo<
+      '/account/',
+      '/account',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/account/modules/password_dialog': RouteRecordInfo<
+      '/account/modules/password_dialog',
+      '/account/modules/password_dialog',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/account/modules/profile-section': RouteRecordInfo<
+      '/account/modules/profile-section',
+      '/account/modules/profile-section',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/account/modules/security-section': RouteRecordInfo<
+      '/account/modules/security-section',
+      '/account/modules/security-section',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -98,20 +119,6 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/billing/': RouteRecordInfo<
-      '/billing/',
-      '/billing',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/dashboard/': RouteRecordInfo<
-      '/dashboard/',
-      '/dashboard',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
     '/errors': RouteRecordInfo<
       '/errors',
       '/errors',
@@ -134,72 +141,100 @@ declare module 'vue-router/auto-routes' {
       { code: ParamValue<false> },
       | never
     >,
-    '/help-center': RouteRecordInfo<
-      '/help-center',
-      '/help-center',
+    '/general/dashboard/': RouteRecordInfo<
+      '/general/dashboard/',
+      '/general/dashboard',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/marketing/': RouteRecordInfo<
-      '/marketing/',
-      '/marketing',
+    '/general/dashboard/modules/model-usage-chart': RouteRecordInfo<
+      '/general/dashboard/modules/model-usage-chart',
+      '/general/dashboard/modules/model-usage-chart',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/prop-components/': RouteRecordInfo<
-      '/prop-components/',
-      '/prop-components',
+    '/general/dashboard/modules/recent-requests': RouteRecordInfo<
+      '/general/dashboard/modules/recent-requests',
+      '/general/dashboard/modules/recent-requests',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/settings/': RouteRecordInfo<
-      '/settings/',
-      '/settings',
+    '/general/dashboard/modules/stat-card': RouteRecordInfo<
+      '/general/dashboard/modules/stat-card',
+      '/general/dashboard/modules/stat-card',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/settings/account': RouteRecordInfo<
-      '/settings/account',
-      '/settings/account',
+    '/general/dashboard/modules/usage-trend-chart': RouteRecordInfo<
+      '/general/dashboard/modules/usage-trend-chart',
+      '/general/dashboard/modules/usage-trend-chart',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/settings/appearance': RouteRecordInfo<
-      '/settings/appearance',
-      '/settings/appearance',
+    '/general/keys/': RouteRecordInfo<
+      '/general/keys/',
+      '/general/keys',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/settings/display': RouteRecordInfo<
-      '/settings/display',
-      '/settings/display',
+    '/general/keys/modules/api-address-popover': RouteRecordInfo<
+      '/general/keys/modules/api-address-popover',
+      '/general/keys/modules/api-address-popover',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/settings/notifications': RouteRecordInfo<
-      '/settings/notifications',
-      '/settings/notifications',
+    '/general/keys/modules/ip-whitelist-select': RouteRecordInfo<
+      '/general/keys/modules/ip-whitelist-select',
+      '/general/keys/modules/ip-whitelist-select',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/tasks/': RouteRecordInfo<
-      '/tasks/',
-      '/tasks',
+    '/general/keys/modules/key_dialog': RouteRecordInfo<
+      '/general/keys/modules/key_dialog',
+      '/general/keys/modules/key_dialog',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/users/': RouteRecordInfo<
-      '/users/',
-      '/users',
+    '/general/keys/modules/key-created-dialog': RouteRecordInfo<
+      '/general/keys/modules/key-created-dialog',
+      '/general/keys/modules/key-created-dialog',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/general/keys/modules/model-multi-select': RouteRecordInfo<
+      '/general/keys/modules/model-multi-select',
+      '/general/keys/modules/model-multi-select',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/general/usage/': RouteRecordInfo<
+      '/general/usage/',
+      '/general/usage',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/personal/subscription/': RouteRecordInfo<
+      '/personal/subscription/',
+      '/personal/subscription',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/personal/wallet/': RouteRecordInfo<
+      '/personal/wallet/',
+      '/personal/wallet',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -233,9 +268,33 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | 'path'
     }
-    'src/pages/apps/index.vue': {
+    'src/pages/account/index.vue': {
       routes:
-        | '/apps/'
+        | '/account/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/account/modules/password_dialog.vue': {
+      routes:
+        | '/account/modules/password_dialog'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/account/modules/profile-section.vue': {
+      routes:
+        | '/account/modules/profile-section'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/account/modules/security-section.vue': {
+      routes:
+        | '/account/modules/security-section'
       views:
         | never
       pathParamNames:
@@ -294,22 +353,6 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/billing/index.vue': {
-      routes:
-        | '/billing/'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/dashboard/index.vue': {
-      routes:
-        | '/dashboard/'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
     'src/pages/errors.vue': {
       routes:
         | '/errors'
@@ -336,81 +379,113 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | 'code'
     }
-    'src/pages/help-center.vue': {
+    'src/pages/general/dashboard/index.vue': {
       routes:
-        | '/help-center'
+        | '/general/dashboard/'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/marketing/index.vue': {
+    'src/pages/general/dashboard/modules/model-usage-chart.vue': {
       routes:
-        | '/marketing/'
+        | '/general/dashboard/modules/model-usage-chart'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/prop-components/index.vue': {
+    'src/pages/general/dashboard/modules/recent-requests.vue': {
       routes:
-        | '/prop-components/'
+        | '/general/dashboard/modules/recent-requests'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/settings/index.vue': {
+    'src/pages/general/dashboard/modules/stat-card.vue': {
       routes:
-        | '/settings/'
+        | '/general/dashboard/modules/stat-card'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/settings/account.vue': {
+    'src/pages/general/dashboard/modules/usage-trend-chart.vue': {
       routes:
-        | '/settings/account'
+        | '/general/dashboard/modules/usage-trend-chart'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/settings/appearance.vue': {
+    'src/pages/general/keys/index.vue': {
       routes:
-        | '/settings/appearance'
+        | '/general/keys/'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/settings/display.vue': {
+    'src/pages/general/keys/modules/api-address-popover.vue': {
       routes:
-        | '/settings/display'
+        | '/general/keys/modules/api-address-popover'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/settings/notifications.vue': {
+    'src/pages/general/keys/modules/ip-whitelist-select.vue': {
       routes:
-        | '/settings/notifications'
+        | '/general/keys/modules/ip-whitelist-select'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/tasks/index.vue': {
+    'src/pages/general/keys/modules/key_dialog.vue': {
       routes:
-        | '/tasks/'
+        | '/general/keys/modules/key_dialog'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/users/index.vue': {
+    'src/pages/general/keys/modules/key-created-dialog.vue': {
       routes:
-        | '/users/'
+        | '/general/keys/modules/key-created-dialog'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/general/keys/modules/model-multi-select.vue': {
+      routes:
+        | '/general/keys/modules/model-multi-select'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/general/usage/index.vue': {
+      routes:
+        | '/general/usage/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/personal/subscription/index.vue': {
+      routes:
+        | '/personal/subscription/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/personal/wallet/index.vue': {
+      routes:
+        | '/personal/wallet/'
       views:
         | never
       pathParamNames:

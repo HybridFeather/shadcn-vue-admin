@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BadgeCheckIcon, BellIcon, ChevronsUpDownIcon, CreditCardIcon, LogOutIcon, SparklesIcon, UserRoundCogIcon } from '@lucide/vue'
+import { Icon } from '@iconify/vue'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -35,7 +35,7 @@ const { isMobile } = useSidebar()
               <span class="font-semibold truncate">{{ user.name }}</span>
               <span class="text-xs truncate">{{ user.email }}</span>
             </div>
-            <ChevronsUpDownIcon class="ml-auto size-4" />
+            <Icon icon="lucide:chevrons-up-down" class="ml-auto size-4" />
           </SidebarMenuButton>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -61,39 +61,15 @@ const { isMobile } = useSidebar()
 
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuItem @click="$router.push('/billing/')">
-              <SparklesIcon />
-              {{ $t('sidebar.upgradeToPro') }}
-            </DropdownMenuItem>
-          </DropdownMenuGroup>
-
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuItem @click="$router.push('/billing?type=billing')">
-              <CreditCardIcon />
-              {{ $t('sidebar.billing') }}
-            </DropdownMenuItem>
-          </DropdownMenuGroup>
-
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuItem @click="$router.push('/settings/')">
-              <UserRoundCogIcon />
-              {{ $t('sidebar.profile') }}
-            </DropdownMenuItem>
-            <DropdownMenuItem @click="$router.push('/settings/account')">
-              <BadgeCheckIcon />
-              {{ $t('sidebar.account') }}
-            </DropdownMenuItem>
-            <DropdownMenuItem @click="$router.push('/settings/notifications')">
-              <BellIcon />
-              {{ $t('sidebar.notifications') }}
+            <DropdownMenuItem @click="$router.push('/account')">
+              <Icon icon="lucide:settings" />
+              账户设置
             </DropdownMenuItem>
           </DropdownMenuGroup>
 
           <DropdownMenuSeparator />
           <DropdownMenuItem @click="logout">
-            <LogOutIcon />
+            <Icon icon="lucide:log-out" />
             {{ $t('logout') }}
           </DropdownMenuItem>
         </DropdownMenuContent>

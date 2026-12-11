@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { MoonIcon, SunIcon, SunMoonIcon } from '@lucide/vue'
 import { useColorMode } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
@@ -18,13 +17,13 @@ const { t } = useI18n()
 <template>
   <CommandGroup :heading="t('commandMenu.theme')">
     <CommandItem :value="t('theme.modes.light')" @click="mode = 'light', $emit('click')">
-      <CommandItemHasIcon :name="t('theme.modes.light')" :icon="SunIcon" />
+      <CommandItemHasIcon :name="t('theme.modes.light')" icon="sun" />
     </CommandItem>
     <CommandItem :value="t('theme.modes.dark')" @click="mode = 'dark', $emit('click')">
-      <CommandItemHasIcon :name="t('theme.modes.dark')" :icon="MoonIcon" />
+      <CommandItemHasIcon :name="t('theme.modes.dark')" icon="moon" />
     </CommandItem>
     <CommandItem :value="t('theme.modes.system')" @click="mode = 'auto', $emit('click')">
-      <CommandItemHasIcon :name="t('theme.modes.system')" :icon="SunMoonIcon" />
+      <CommandItemHasIcon :name="t('theme.modes.system')" icon="sun-moon" />
     </CommandItem>
   </CommandGroup>
 </template>

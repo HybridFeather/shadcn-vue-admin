@@ -1,11 +1,9 @@
-import type { LucideProps } from '@lucide/vue'
-import type { FunctionalComponent } from 'vue'
-
-type NavIcon = FunctionalComponent<LucideProps, Record<any, any>, any, Record<any, any>>
-
 interface BaseNavItem {
   title: string
-  icon?: NavIcon
+  /** iconify 图标名，如 `wallet`；由 MenuIcon 在运行时解析，后端换图标不用改前端 */
+  icon?: string
+  /** 目录类菜单是否在首次渲染时展开，缺省时仅在当前路由命中时展开 */
+  defaultOpen?: boolean
 }
 
 export type NavItem
@@ -29,7 +27,8 @@ export type NavSubItem = BaseNavItem & {
 }
 
 export interface NavGroup {
-  title: string
+  /** 分组标题，留空则不渲染标题行；本项目不使用分组标题 */
+  title?: string
   items: NavItem[]
 }
 
@@ -39,14 +38,7 @@ export interface User {
   email: string
 }
 
-export interface Team {
-  name: string
-  logo: NavIcon
-  plan: string
-}
-
 export interface SidebarData {
   user: User
-  teams: Team[]
   navMain: NavGroup[]
 }

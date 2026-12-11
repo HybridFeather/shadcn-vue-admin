@@ -6,22 +6,20 @@ import { toast } from 'vue-sonner'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp'
+import { useAuth } from '@/composables/use-auth'
 import { AUTH_CONFIG } from '@/config/auth'
 
 import AuthTitle from './components/auth-title.vue'
 
 const { t } = useI18n()
+const { verify2fa, loading } = useAuth()
 const value = shallowRef('')
-
-function handleComplete(code: string) {
-  toast.success(t('auth.otp.enteredToast', { code }))
-}
 
 function handleVerify() {
   if (value.value.length < 6)
     return
 
-  toast.success(t('auth.otp.verifiedToast', { code: value.value }))
+  verify2fa(value.value)
 }
 
 function handleResend() {
@@ -51,7 +49,6 @@ function handleResend() {
             <InputOTP
               v-model="value"
               :maxlength="6"
-              @complete="handleComplete"
             >
               <InputOTPGroup>
                 <InputOTPSlot
@@ -64,7 +61,7 @@ function handleResend() {
           </div>
         </CardContent>
         <CardFooter class="flex flex-col gap-2">
-          <Button class="w-full" :disabled="value.length < 6" @click="handleVerify">
+          <Button class="w-full" :disabled="value.length < 6 || loading" @click="handleVerify">
             {{ t('auth.otp.verify') }}
           </Button>
 

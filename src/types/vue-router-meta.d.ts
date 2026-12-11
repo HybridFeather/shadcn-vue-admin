@@ -4,9 +4,9 @@ export {}
 
 declare module 'vue-router' {
   interface RouteMeta {
-    // 已废弃：全站默认需要登录，见 router/guard/auth-guard.ts
-    auth?: boolean
-    // 为 true 时该页面无需登录即可访问（404、错误页等）
+    /** 为 true 时该页面无需登录即可访问，守卫不校验登录也不校验登录表 */
     public?: boolean
+    /** 页面使用的 layout，为 false 时不套用默认布局 */
+    layout?: boolean | string
   }
 }

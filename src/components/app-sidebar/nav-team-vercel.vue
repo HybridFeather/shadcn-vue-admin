@@ -2,6 +2,7 @@
 import { ChevronLeftIcon, ChevronRightIcon } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 
+import MenuIcon from '@/components/menu-icon.vue'
 import { SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarSeparator } from '@/components/ui/sidebar'
 import { useSidebarNavigation } from '@/composables/use-sidebar-navigation'
 import { isExternalUrl } from '@/utils/is-external-url'
@@ -42,8 +43,10 @@ function handleGoBack() {
     <Transition name="nav-view" mode="out-in">
       <!-- Root level: show all groups -->
       <div v-if="navigationPath.length === 0" key="root">
-        <SidebarGroup v-for="group in navMain" :key="group.title">
-          <SidebarGroupLabel>{{ translateTitle(group.title) }}</SidebarGroupLabel>
+        <SidebarGroup v-for="(group, index) in navMain" :key="group.title ?? index">
+          <SidebarGroupLabel v-if="group.title">
+            {{ translateTitle(group.title) }}
+          </SidebarGroupLabel>
           <SidebarMenu>
             <template v-for="menu in group.items" :key="menu.title">
               <!-- Leaf item -->
@@ -64,7 +67,7 @@ function handleGoBack() {
                   :is-active="isMenuItemActive(menu)"
                   @click="enterMenu(menu)"
                 >
-                  <component :is="menu.icon" v-if="menu.icon" />
+                  <MenuIcon :name="menu.icon" />
                   <span>{{ translateTitle(menu.title) }}</span>
                   <ChevronRightIcon class="ml-auto w-4 h-4" />
                 </SidebarMenuButton>
@@ -113,7 +116,7 @@ function handleGoBack() {
                   :tooltip="translateTitle(item.title)"
                   @click="enterMenu(item)"
                 >
-                  <component :is="item.icon" v-if="item.icon" />
+                  <MenuIcon :name="item.icon" />
                   <span>{{ translateTitle(item.title) }}</span>
                   <ChevronRightIcon class="ml-auto w-4 h-4" />
                 </SidebarMenuButton>

@@ -4,8 +4,13 @@ import { MutationCache, QueryCache, QueryClient, VueQueryPlugin } from '@tanstac
 import { FetchError } from 'ofetch'
 import { toast } from 'vue-sonner'
 
+import { ApiBusinessError } from '@/lib/api-client'
+
 function handleError(error: Error) {
+  // 401 由 apiFetch 统一处理；业务失败已在 apiFetch 里提示过，这里不重复弹
   if (error instanceof FetchError && error.status === 401)
+    return
+  if (error instanceof ApiBusinessError)
     return
 
   const message = error instanceof FetchError ? error.data?.message || error.statusText : error.message

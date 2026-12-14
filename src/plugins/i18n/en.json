@@ -1,4 +1,7 @@
 {
+  "app": {
+    "name": "Cofgprod.AI - Console"
+  },
   "common": {
     "cancel": "Cancel",
     "continue": "Continue",

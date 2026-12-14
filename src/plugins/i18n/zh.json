@@ -1,4 +1,7 @@
 {
+  "app": {
+    "name": "Cofgprod.AI - 控制台"
+  },
   "common": {
     "cancel": "取消",
     "continue": "继续",

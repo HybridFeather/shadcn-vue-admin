@@ -67,14 +67,6 @@ export function getDayjsLocale(locale: Language): string {
   return LOCALE_OPTIONS.find(option => option.value === locale)?.dayjsLocale ?? 'en'
 }
 
-export function syncLocaleSideEffects(locale: Language) {
-  dayjs.locale(getDayjsLocale(locale))
-
-  if (typeof document !== 'undefined') {
-    document.documentElement.lang = getHtmlLang(locale)
-  }
-}
-
 export const i18n = createI18n<[MessageSchema], Language, false>({
   legacy: false,
   locale: resolveSupportedLocale(appLocale.value),
@@ -84,6 +76,16 @@ export const i18n = createI18n<[MessageSchema], Language, false>({
     en,
   },
 })
+
+export function syncLocaleSideEffects(locale: Language) {
+  dayjs.locale(getDayjsLocale(locale))
+
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = getHtmlLang(locale)
+    // 标签页标题里的产品名后缀要跟着语言走（Console / 控制台）
+    document.title = i18n.global.t('app.name')
+  }
+}
 
 export function setAppLocale(locale: unknown): Language {
   const nextLocale = resolveSupportedLocale(locale)

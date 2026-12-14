@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useColorMode } from '@vueuse/core'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-import { AUTH_CONFIG } from '@/config/auth'
 import { SITE_CONFIG } from '@/config/site'
 
+const { t } = useI18n()
 const mode = useColorMode()
 const logo = computed(() => mode.value === 'dark' ? SITE_CONFIG.logo.dark : SITE_CONFIG.logo.light)
 </script>
@@ -13,6 +14,6 @@ const logo = computed(() => mode.value === 'dark' ? SITE_CONFIG.logo.dark : SITE
   <h1 class="flex items-center gap-2 text-xl font-bold">
     <img :src="logo">
 
-    <span>{{ AUTH_CONFIG.title }}</span>
+    <span>{{ t('app.name') }}</span>
   </h1>
 </template>

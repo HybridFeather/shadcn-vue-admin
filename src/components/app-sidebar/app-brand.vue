@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { Icon } from '@iconify/vue'
+import { useI18n } from 'vue-i18n'
 
 import { SidebarMenu, SidebarMenuItem } from '@/components/ui/sidebar'
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -18,7 +21,7 @@ import { SidebarMenu, SidebarMenuItem } from '@/components/ui/sidebar'
           <Icon icon="lucide:boxes" class="size-4" />
         </div>
         <div class="grid flex-1 leading-tight text-left group-data-[collapsible=icon]:hidden">
-          <span class="font-semibold truncate">Cofgprod.AI</span>
+          <span class="font-semibold truncate">{{ t('app.name') }}</span>
         </div>
       </div>
     </SidebarMenuItem>

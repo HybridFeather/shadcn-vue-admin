@@ -16,7 +16,7 @@ import { useMenuStore } from '@/stores/menu'
 const AUTH_ENTRY_PATHS = ['/auth/sign-in', '/auth/sign-up']
 
 /** 服务端在刷新令牌下发时同时写这个 JS 可读标记，只用来判断「要不要尝试续期」 */
-const SESSION_HINT_COOKIE = 'brainrot_has_session'
+const SESSION_HINT_COOKIE = 'console_has_session'
 
 /** 是否有可续期的会话标记 */
 function hasSessionHint() {

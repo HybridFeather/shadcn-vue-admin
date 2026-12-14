@@ -9,7 +9,7 @@ import * as AuthApi from '@/services/api/auth'
  * 登录态
  *
  * 访问令牌只放内存，不落 localStorage：刷新页面后令牌丢失是**预期的**，
- * 由路由守卫拿 HttpOnly 的 `brainrot_refresh` cookie 调 `/v1/auth/refresh` 续上，
+ * 由路由守卫拿 HttpOnly 的 `console_refresh` cookie 调 `/v1/auth/refresh` 续上，
  * 这样令牌永远不会暴露给脚本读取。
  */
 export const useAuthStore = defineStore('auth', () => {

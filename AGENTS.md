@@ -59,11 +59,11 @@
 
 ### 3.1 地址与环境变量
 
-| 项       | 值                                                                                                          |
-| -------- | ----------------------------------------------------------------------------------------------------------- |
-| 后端宿主 | `BrainrotApi.Console`，本地 `http://localhost:5297`                                                         |
-| 接口前缀 | `/api/v1`                                                                                                   |
-| 环境变量 | `VITE_SERVER_API_URL=http://localhost:5297`、`VITE_SERVER_API_PREFIX=/api`、`VITE_SERVER_API_TIMEOUT=15000` |
+| 项       | 值                                                                                                               |
+| -------- | ---------------------------------------------------------------------------------------------------------------- |
+| 后端宿主 | `BrainrotApi.Console`，本地 `http://localhost:5297`                                                              |
+| 接口前缀 | `/api/v1`                                                                                                        |
+| 环境变量 | `VITE_SERVER_API_URL=`（**留空**）、`VITE_SERVER_API_PREFIX=/api`、`VITE_DEV_PROXY_TARGET=http://localhost:5297` |
 
 `API_BASE_URL = URL + PREFIX`，因此 service 里的路径写 **`/v1/auth/login`**（`/v1` 属于路径，不属于 prefix）。
 
@@ -98,18 +98,20 @@ export interface IResponse<T> {
 
 ### 3.4 认证
 
-| 项       | 约定                                                              |
-| -------- | ----------------------------------------------------------------- |
-| 访问令牌 | 登录响应的 `access_token`（JWT），存 Pinia                        |
-| 请求头   | `Authorization: Bearer <access_token>`                            |
-| 刷新令牌 | **HttpOnly cookie** `brainrot_refresh`，前端读不到、也不该读      |
-| 会话提示 | JS 可读 cookie `brainrot_has_session`（值 `1`），只用于冷启动判断 |
-| 携带凭据 | ofetch **必须 `credentials: 'include'`**，否则没法续期            |
+| 项       | 约定                                                             |
+| -------- | ---------------------------------------------------------------- |
+| 访问令牌 | 登录响应的 `access_token`（JWT），存 Pinia                       |
+| 请求头   | `Authorization: Bearer <access_token>`                           |
+| 刷新令牌 | **HttpOnly cookie** `console_refresh`，前端读不到、也不该读      |
+| 会话提示 | JS 可读 cookie `console_has_session`（值 `1`），只用于冷启动判断 |
+| 携带凭据 | ofetch **必须 `credentials: 'include'`**，否则没法续期           |
+
+cookie 名带 `console_` 前缀、且**从不设置 `Domain`**，所以只属于当前主机。`admin.cofgprod.ai` 是另一个子域，同一套代码换个前缀（`admin_refresh`）就能做到各自独立登录、互不吊销。部署上必须保持同源反代（`console.cofgprod.ai/api/*` → 后端），一旦让前端直连共享的 API 子域，cookie 会落到那个域名上被两个端共享。JWT 的 `audience` 是第二道锁：console 用 `cofgprod-console`、admin 用 `cofgprod-admin`，令牌也不能跨端复用。
 
 冷启动放 `router/guard/auth-guard.ts`，不要散到页面：
 
 1. store 里有令牌 → 放行。
-2. 没有但有 `brainrot_has_session` → `POST /v1/auth/refresh`，成功则写 store 放行。
+2. 没有但有 `console_has_session` → `POST /v1/auth/refresh`，成功则写 store 放行。
 3. 都不行 → 跳 `/auth/sign-in`，带 `redirect`。
 
 `requires_2fa === true` 时不下发会话、只给 `flow_token`：跳两步验证页，拿 `flow_token` + 6 位码调 `POST /v1/auth/2fa`。
